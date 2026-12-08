@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Nightfury Technologies - حلول رقمية وأنظمة أعمال ومواقع وتطبيقات">
+  <title>{% block title %}Nightfury Technologies{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/nightfury-mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head><body>
+  <header class="site-header"><div class="container nav-wrap">
+    <a href="{% url 'home' %}" class="brand"><img src="{% static 'img/nightfury-logo.svg' %}" alt="Nightfury Technologies"></a>
+    <button class="menu-button" data-menu>☰</button>
+    <nav class="main-nav" data-nav>
+      <a href="{% url 'home' %}">الرئيسية</a><a href="{% url 'services' %}">الخدمات</a><a href="{% url 'about' %}">عن الشركة</a><a href="{% url 'quote_request' %}">اطلب عرض سعر</a>
+      {% if user.is_authenticated %}<a class="nav-login" href="{% url 'dashboard' %}">لوحة الإدارة</a>{% else %}<a class="nav-login" href="{% url 'login' %}">دخول الإدارة</a>{% endif %}
+    </nav>
+  </div></header>
+  {% if messages %}<div class="toast-area">{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+  <footer class="footer"><div class="container footer-grid"><div><img src="{% static 'img/nightfury-logo.svg' %}" alt="Nightfury" class="footer-logo"><p>{{ company.description_ar|default:'حلول رقمية عملية تساعد الأعمال على النمو.' }}</p></div><div><h4>تواصل معنا</h4><p>{{ company.phone|default:'+249 XXX XXX XXX' }}</p><p>{{ company.email|default:'info@nightfury.tech' }}</p><p>{{ company.address|default:'الأبيض، شمال كردفان، السودان' }}</p></div></div><div class="copyright">© {% now 'Y' %} Nightfury Technologies. جميع الحقوق محفوظة.</div></footer>
+  <script src="{% static 'js/app.js' %}"></script>
+</body></html>
+

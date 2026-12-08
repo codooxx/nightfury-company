@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">Nightfury Technologies</title><desc id="desc">Geometric purple N mark with company name</desc>
+  <defs>
+    <linearGradient id="p" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5b13d6"/><stop offset=".55" stop-color="#8b3dff"/><stop offset="1" stop-color="#cf5cff"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11131b"/><stop offset="1" stop-color="#4f5362"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g transform="translate(18 16)" filter="url(#glow)">
+    <path fill="url(#p)" d="M18 168V54l43 25v64zM61 79l43-25v114l-43-25z"/>
+    <path fill="url(#d)" d="M18 54L61 29l86 50-43 25zM104 104l43-25 43 25-43 25z"/>
+    <path fill="url(#p)" d="M147 79l43-25v114l-43-25zM104 54l43-25v50l-43 25z"/>
+    <path fill="#0a0b11" opacity=".75" d="M61 29l43 25-43 25-43-25z"/>
+  </g>
+  <g transform="translate(245 68)">
+    <text x="0" y="48" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="800" letter-spacing="1" fill="#f6f4ff">NIGHTFURY</text>
+    <text x="4" y="84" font-family="Arial,Helvetica,sans-serif" font-size="19" letter-spacing="10" fill="#b6a9ce">TECHNOLOGIES</text>
+    <rect x="4" y="99" width="98" height="3" rx="2" fill="url(#p)"/>
+  </g>
+</svg>
+

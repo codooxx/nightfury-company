@@ -1,0 +1,28 @@
+databases:
+  - name: nightfury-db
+    plan: free
+    databaseName: nightfury_company
+    user: nightfury
+
+services:
+  - type: web
+    plan: free
+    name: nightfury-company
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: python -m gunicorn nightfury.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nightfury-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: NIGHTFURY_ADMIN_USER
+        value: admin
+      - key: NIGHTFURY_ADMIN_PASSWORD
+        sync: false
+

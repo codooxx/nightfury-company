@@ -1,0 +1,2 @@
+{% extends 'dashboard/base.html' %}{% block title %}تأكيد الحذف{% endblock %}{% block content %}<section class="panel confirm-box"><h1>تأكيد الحذف</h1><p>هل تريد حذف <b>{{ object }}</b> من {{ title }}؟ لا يمكن التراجع عن هذه العملية.</p><form method="post">{% csrf_token %}<button class="btn danger" type="submit">نعم، احذف</button><a class="btn ghost" href="{% url 'entity_list' entity %}">إلغاء</a></form></section>{% endblock %}
+
